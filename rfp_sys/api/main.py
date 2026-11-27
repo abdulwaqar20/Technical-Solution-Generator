@@ -680,6 +680,16 @@ def frontend() -> str:
     return (Path(__file__).with_name("frontend.html")).read_text(encoding="utf-8")
 
 
+@app.get("/style.css")
+def frontend_css() -> FileResponse:
+    return FileResponse(Path(__file__).with_name("style.css"), media_type="text/css")
+
+
+@app.get("/script.js")
+def frontend_js() -> FileResponse:
+    return FileResponse(Path(__file__).with_name("script.js"), media_type="text/javascript")
+
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run("rfp_sys.api.main:app", host="127.0.0.1", port=8000, reload=False)
